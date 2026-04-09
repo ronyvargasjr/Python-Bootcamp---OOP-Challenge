@@ -20,34 +20,56 @@ class Account():
         self.balance = self.balance + amount
         print(f"{amount} has been added to the account.")
 
-    def widthraw(self, amount):
+    def withdraw(self, amount):
         if amount > self.balance:
             print(f"Insufficient funds.")
         else:
             self.balance = self.balance - amount
             print(f"{amount} has been removed from the account.")
 
-account1 = Account("Jose", 100) #Instantiate class
 
 
-print(account1)
+def create_account():
+    name = input("Enter your name: ")
+    account = Account(f"{name}", 0) #Instantiate class
+    return account
 
-account1.deposit(50) #Make deposit
+def transfer_funds():
+    transfer_choice = input("Deposit or Withdraw? (d/w): ").lower()
+    if transfer_choice == "d":
+        amount = int(input("Enter amount: "))
+        account1.deposit(amount)
+        print(account1)
+    elif transfer_choice == "w":
+        amount = int(input("Enter amount: "))
+        account1.withdraw(amount)
+        print(account1)
 
-print(account1.balance) #Show account balance
+    else:
+        print("Invalid input.")
+    
+login_account = input("Do you want to log into your account? (y/n): ").lower()
+if login_account == "y":
+    account1 = create_account()
+    logged_in = True
+elif login_account == "n":
+    print("Program Terminated.")
+    logged_in = False
+else:
+    print("Invalid input.")
 
-account1.widthraw(50) #Make withdrawal less than balance
+    
+while True:
+    transfer_funds()
+    should_continue = input("Continue? (y/n): ").lower()
+    if should_continue == "y":
+        continue
+    elif should_continue == "n":
+        print("Logged off.")
+        break
+    else:
+        print("Invalid input.")
 
-print(account1.balance)
 
-account1.widthraw(100) #Make withdrawal equal to balance
 
-print(account1.balance)
 
-account1.deposit(50)
-
-print(account1.balance)
-
-account1.widthraw(200) #Make withdrawal greater than balance
-
-print(account1.balance)
